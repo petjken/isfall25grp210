@@ -1,0 +1,67 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movie Rating</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+    }
+    p {
+      font-size: 1.2em;
+    }
+    .emoji {
+      font-size: 2em;
+    }
+  </style>
+</head>
+<body>
+  <h1>Movie Rating Result</h1>
+  <p id="result"></p>
+
+  <script>
+    // Prompt for movie title
+    const movieTitle = prompt("Enter the movie title:");
+
+    // Collect ratings from 3 users
+    let total = 0;
+    for (let i = 1; i <= 3; i++) {
+      let rating;
+      do {
+        rating = parseFloat(prompt(`User ${i}, enter your rating for "${movieTitle}" (0-100):`));
+      } while (isNaN(rating) || rating < 0 || rating > 100); // validate input
+      total += rating;
+    }
+
+    // Calculate average rating
+    const average = total / 3;
+
+    // Determine category and emoji
+    let category = "";
+    let emoji = "";
+
+    if (average >= 90) {
+      category = "Smokin'";
+      emoji = "🌶️🌶️🌶️";
+    } else if (average >= 75) {
+      category = "Pretty Hot";
+      emoji = "🌶️🌶️";
+    } else if (average >= 50) {
+      category = "Mild";
+      emoji = "🌶️";
+    } else {
+      category = "Ice Cold";
+      emoji = "🧊";
+    }
+
+    // Display results on the page
+    document.getElementById("result").innerHTML = 
+      `<strong>${movieTitle}</strong>: ${average.toFixed(2)}% - ${category} <span class="emoji">${emoji}</span>`;
+  </script>
+</body>
+</html>
